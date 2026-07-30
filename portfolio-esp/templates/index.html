@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Portfolio</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body>
+
+<header class="header">
+    <nav class="header__nav main-nav">
+        <ul class="main-nav__list">
+
+            <li>
+                <a href="#home">HOME</a>
+            </li>
+
+            <li>
+                <a href="#about">ABOUT</a>
+            </li>
+
+            <li>
+                <a href="#skills">MY SKILLS</a>
+            </li>
+
+            <li>
+                <a href="#feedback">FEEDBACK</a>
+            </li>
+
+        </ul>
+    </nav>
+</header>
+
+
+<main>
+
+    <!-- HOME -->
+
+    <section id="home" class="home">
+
+        <h1 class="home__title">
+            MANCHI CORTÉS
+        </h1>
+
+        <p class="home__subtitle">
+            WEB DEVELOPER • PYTHON PROGRAMMER • LUA PROGRAMMER
+        </p>
+
+    </section>
+
+
+    <!-- ABOUT -->
+
+    <section id="about" class="about">
+
+        <h2 class="about__title">
+            ABOUT ME
+        </h2>
+
+        <div class="info-block">
+
+            <p class="info-block__text">
+
+                Yo soy Manchi, un aspirante a ser un programador experto y especializado, naci el 04/08/2013, desde siempre
+                me ha gustado la programacion y espero que con esta pagina puedas ver mis avances a los 13 años de edad.
+
+            </p>
+
+            <img
+                class="info-block__img"
+                src="{{ url_for('static', filename='img/profile.png') }}"
+                width="250">
+
+        </div>
+
+    </section>
+
+
+    <!-- SKILLS -->
+
+    <section class="skills" id="skills">
+
+        <h2 class="skills__title">
+            MY SKILLS
+        </h2>
+
+        <form method="POST">
+
+            <ul class="skills-list">
+
+                <li class="skill">
+
+                    <img
+                        class="skill__img"
+                        src="{{ url_for('static', filename='img/python.png') }}"
+                        width="150">
+
+                    <span class="skill__info">
+                        Python
+                    </span>
+
+                    <button
+                        class="skill__button"
+                        name="project"
+                        value="python">
+                        SHOW PROJECT
+                    </button>
+
+                </li>
+
+                <li class="skill">
+
+                    <img
+                        class="skill__img"
+                        src="{{ url_for('static', filename='img/discord.png') }}"
+                        width="150">
+
+                    <span class="skill__info">
+                        Discord.py
+                    </span>
+
+                    <button
+                        class="skill__button"
+                        name="project"
+                        value="discord">
+                        SHOW PROJECT
+                    </button>
+
+                </li>
+
+                <li class="skill">
+
+                    <img
+                        class="skill__img"
+                        src="{{ url_for('static', filename='img/html.png') }}"
+                        width="150">
+
+                    <span class="skill__info">
+                        HTML & CSS
+                    </span>
+
+                    <button
+                        class="skill__button"
+                        name="project"
+                        value="html">
+                        SHOW PROJECT
+                    </button>
+
+                </li>
+
+                <li class="skill">
+
+                    <img
+                        class="skill__img"
+                        src="{{ url_for('static', filename='img/db.webp') }}"
+                        width="150">
+
+                    <span class="skill__info">
+                        SQL
+                    </span>
+
+                    <button
+                        class="skill__button"
+                        name="project"
+                        value="db">
+                        SHOW PROJECT
+                    </button>
+
+                </li>
+
+            </ul>
+
+        </form>
+
+
+        {% if project %}
+
+        <div class="skills__project project" id="project">
+
+            <h2>
+                {{ project.title }}
+            </h2>
+
+            <img
+                class="project__img"
+                src="{{ url_for('static', filename='img/' + project.image) }}"
+                width="500">
+
+            <p>
+                {{ project.description }}
+            </p>
+
+            <a
+                class="project__link"
+                href="{{ project.github }}"
+                target="_blank">
+
+                Open on GitHub
+
+            </a>
+
+        </div>
+
+        {% endif %}
+
+    </section>
+
+
+    <!-- FEEDBACK -->
+
+    <section id="feedback" class="feedback">
+
+        <h2 class="feedback__title">
+            FEEDBACK
+        </h2>
+
+        {% if feedback_received %}
+            <p style="color: green; text-align: center; margin-bottom: 1rem;">
+                ¡Gracias por tu comentario! Se ha enviado correctamente.
+            </p>
+        {% endif %}
+
+        <form class="form" method="POST">
+
+            <input
+                class="form__input"
+                type="email"
+                name="email"
+                placeholder="Email"
+                required>
+
+            <textarea
+                class="form__input"
+                name="comment"
+                rows="8"
+                placeholder="Comment"
+                required></textarea>
+
+            <button class="form__button" type="submit">
+
+                SEND
+
+            </button>
+
+        </form>
+
+    </section>
+
+</main>
+
+
+{% if project %}
+<script>
+window.onload = function(){
+    document.getElementById("project").scrollIntoView({
+        behavior:"smooth"
+    });
+};
+</script>
+{% endif %}
+
+{% if feedback_received %}
+<script>
+window.onload = function(){
+    document.getElementById("feedback").scrollIntoView({
+        behavior:"smooth"
+    });
+};
+</script>
+{% endif %}
+
+</body>
+</html>
